@@ -463,3 +463,37 @@ body {
     position: static !important;
     transform: none !important;
 }
+.logo-pago {
+    width: 110px !important;
+    height: 110px !important;
+    margin: 15px auto;
+    border-radius: 50%;
+    overflow: hidden;
+}
+
+.logo-pago img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    border-radius: 50%;
+}
+
+.seguir-comprando {
+    text-align: center;
+    margin: 25px 0;
+}
+
+.boton-seguir {
+    display: inline-block;
+    padding: 12px 25px;
+    border: 1px solid #a855f7;
+    border-radius: 10px;
+    color: white;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.boton-seguir:hover {
+    background: #a855f7;
+    color: white;
+}
