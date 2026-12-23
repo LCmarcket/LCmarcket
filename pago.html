@@ -60,7 +60,18 @@
 <p class="descripcion-categoria">
     Selecciona la moneda y el método que prefieras.
 </p>
-    <div class="productos">
+    <div class="selector-moneda">
+
+    <label for="moneda">Moneda de pago:</label>
+
+    <select id="moneda" onchange="actualizarMoneda()">
+        <option value="CLP">Pesos chilenos (CLP)</option>
+        <option value="USD">Dólares estadounidenses (USD)</option>
+    </select>
+
+</div>
+
+<div class="productos">
 
         <div class="metodos-pago">
 
