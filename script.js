@@ -86,3 +86,23 @@ function seleccionarPago(metodo) {
 function continuarPago() {
     alert("Esta función está en modo de prueba. No se realizará ningún cobro.");
 }
+/* =================================
+   LC MARKET - SELECTOR DE MONEDA
+   ================================= */
+
+function actualizarMoneda() {
+
+    const moneda = document.getElementById("moneda");
+
+    if (!moneda) return;
+
+    const seleccion = moneda.value;
+
+    const mensaje = document.getElementById("metodo-elegido");
+
+    if (mensaje) {
+        mensaje.textContent = seleccion === "CLP"
+            ? "Moneda seleccionada: Pesos chilenos (CLP)."
+            : "Moneda seleccionada: Dólares estadounidenses (USD).";
+    }
+}
