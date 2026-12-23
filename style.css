@@ -331,3 +331,38 @@ footer h2 {
     box-shadow: 0 0 15px rgba(168, 85, 247, 0.35);
     transform: translateY(-3px);
 }
+
+/* =================================
+   LC MARKET - FONDO TÚNEL 3D
+   ================================= */
+
+body {
+    background-color: #030305;
+    background-image:
+        linear-gradient(rgba(150, 65, 255, 0.35) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(150, 65, 255, 0.35) 1px, transparent 1px);
+    background-size: 35px 35px;
+    background-position: center center;
+    background-attachment: fixed;
+}
+
+/* Efecto de profundidad */
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: -1;
+    background:
+        radial-gradient(
+            ellipse at center,
+            transparent 20%,
+            #030305 100%
+        );
+}
+
+/* Mantener las tarjetas legibles */
+.producto {
+    position: relative;
+    z-index: 1;
+}
