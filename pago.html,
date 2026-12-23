@@ -1,0 +1,76 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Finalizar compra | LC MARKET</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header class="barra-navegacion">
+    <a href="index.html" class="logo">LC MARKET</a>
+</header>
+
+<main class="seccion">
+
+    <a href="objetos.html" class="volver">← Volver al catálogo</a>
+
+    <h1>Finalizar compra</h1>
+    <p class="descripcion-categoria">
+        Revisa tu pedido y selecciona un método de pago.
+    </p>
+
+    <div class="encabezado-catalogo">
+        <h2>Resumen del pedido</h2>
+        <span>Demostración</span>
+    </div>
+
+    <article class="producto">
+        <div class="producto-imagen">🪴</div>
+        <h3>Macetas de oro</h3>
+        <p>Cantidad: 3 unidades</p>
+        <p>Precio: Por definir</p>
+        <p>Total: Por definir</p>
+    </article>
+
+    <div class="encabezado-catalogo">
+        <h2>Método de pago</h2>
+    </div>
+
+    <div class="productos">
+
+        <article class="producto">
+            <div class="producto-imagen">🅿️</div>
+            <h3>PayPal</h3>
+            <p>Para clientes internacionales.</p>
+            <button type="button" disabled>
+                Próximamente
+            </button>
+        </article>
+
+        <article class="producto">
+            <div class="producto-imagen">💳</div>
+            <h3>Webpay</h3>
+            <p>Para clientes de Chile.</p>
+            <button type="button" disabled>
+                Próximamente
+            </button>
+        </article>
+
+    </div>
+
+    <p class="descripcion-categoria">
+        Esta pantalla es una demostración. No procesa pagos reales.
+    </p>
+
+</main>
+
+<footer>
+    <p>© 2026 LC MARKET</p>
+</footer>
+
+</body>
+</html>
