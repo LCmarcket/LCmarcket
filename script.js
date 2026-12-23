@@ -57,3 +57,16 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
 });
+function seleccionarPago(metodo) {
+
+    const mensaje = document.getElementById("metodo-elegido");
+
+    if (metodo === "paypal") {
+        mensaje.textContent = "Has seleccionado PayPal.";
+    }
+
+    if (metodo === "webpay") {
+        mensaje.textContent = "Has seleccionado Webpay.";
+    }
+
+}
