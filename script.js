@@ -61,6 +61,18 @@ function seleccionarPago(metodo) {
 
     const mensaje = document.getElementById("metodo-elegido");
 
+    const tarjetas = document.querySelectorAll(".metodo-pago");
+
+    tarjetas.forEach(tarjeta => {
+        tarjeta.classList.remove("seleccionado");
+    });
+
+    const elegida = document.querySelector(
+        `.metodo-pago[onclick="seleccionarPago('${metodo}')"]`
+    );
+
+    elegida.classList.add("seleccionado");
+
     if (metodo === "paypal") {
         mensaje.textContent = "Has seleccionado PayPal.";
     }
@@ -68,5 +80,4 @@ function seleccionarPago(metodo) {
     if (metodo === "webpay") {
         mensaje.textContent = "Has seleccionado Webpay.";
     }
-
 }
