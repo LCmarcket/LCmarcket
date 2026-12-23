@@ -42,23 +42,31 @@
 
     <div class="productos">
 
-        <article class="producto">
-            <div class="producto-imagen">🅿️</div>
-            <h3>PayPal</h3>
-            <p>Para clientes internacionales.</p>
-            <button type="button" disabled>
-                Próximamente
-            </button>
-        </article>
+        <div class="metodos-pago">
 
-        <article class="producto">
-            <div class="producto-imagen">💳</div>
-            <h3>Webpay</h3>
-            <p>Para clientes de Chile.</p>
-            <button type="button" disabled>
-                Próximamente
-            </button>
-        </article>
+    <article class="producto metodo-pago"
+             onclick="seleccionarPago('paypal')">
+
+        <div class="producto-imagen">🅿️</div>
+        <h3>PayPal</h3>
+        <p>Para clientes internacionales.</p>
+        <button type="button">Seleccionar PayPal</button>
+
+    </article>
+
+    <article class="producto metodo-pago"
+             onclick="seleccionarPago('webpay')">
+
+        <div class="producto-imagen">💳</div>
+        <h3>Webpay</h3>
+        <p>Para clientes de Chile.</p>
+        <button type="button">Seleccionar Webpay</button>
+
+    </article>
+
+</div>
+
+<p id="metodo-elegido">Selecciona un método de pago.</p>
 
     </div>
 
