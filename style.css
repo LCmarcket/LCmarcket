@@ -440,3 +440,26 @@ body {
     border-radius: 10px;
     font-size: 16px;
 }
+.producto {
+    overflow: hidden !important;
+    min-width: 0;
+}
+
+.producto .producto-imagen {
+    width: 100% !important;
+    height: 130px !important;
+    max-height: 130px !important;
+    overflow: hidden !important;
+    position: relative;
+}
+
+.producto .producto-imagen img {
+    display: block !important;
+    width: 100% !important;
+    height: 100% !important;
+    max-width: 100% !important;
+    max-height: 100% !important;
+    object-fit: contain !important;
+    position: static !important;
+    transform: none !important;
+}
