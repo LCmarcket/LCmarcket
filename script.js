@@ -58,7 +58,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
 });
 function seleccionarPago(metodo) {
-const boton = document.getElementById("continuar-pago");
+
     const mensaje = document.getElementById("metodo-elegido");
     const boton = document.getElementById("continuar-pago");
 
@@ -67,6 +67,25 @@ const boton = document.getElementById("continuar-pago");
     tarjetas.forEach(tarjeta => {
         tarjeta.classList.remove("seleccionado");
     });
+
+    const elegida = document.querySelector(
+        `.metodo-pago[onclick="seleccionarPago('${metodo}')"]`
+    );
+
+    if (!elegida || !boton || !mensaje) return;
+
+    elegida.classList.add("seleccionado");
+
+    boton.style.display = "block";
+
+    if (metodo === "paypal") {
+        mensaje.textContent = "Has seleccionado PayPal.";
+    }
+
+    if (metodo === "webpay") {
+        mensaje.textContent = "Has seleccionado Webpay.";
+    }
+});
 
     const elegida = document.querySelector(
         `.metodo-pago[onclick="seleccionarPago('${metodo}')"]`
