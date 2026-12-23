@@ -319,3 +319,15 @@ footer h2 {
     padding: 6px 12px;
     font-size: 12px;
 }
+/* MÉTODO DE PAGO SELECCIONADO */
+.metodo-pago {
+    cursor: pointer;
+    transition: 0.25s ease;
+    border: 2px solid transparent;
+}
+
+.metodo-pago.seleccionado {
+    border: 2px solid #a855f7;
+    box-shadow: 0 0 15px rgba(168, 85, 247, 0.35);
+    transform: translateY(-3px);
+}
