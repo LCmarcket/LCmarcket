@@ -102,3 +102,6 @@ boton.style.display = "block";
         mensaje.textContent = "Has seleccionado Webpay.";
     }
 }
+function continuarPago() {
+    alert("Método de pago seleccionado. Estamos en modo de prueba.");
+}
