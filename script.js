@@ -58,7 +58,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
 });
 function seleccionarPago(metodo) {
-
+const boton = document.getElementById("continuar-pago");
     const mensaje = document.getElementById("metodo-elegido");
     const boton = document.getElementById("continuar-pago");
 
@@ -73,8 +73,7 @@ function seleccionarPago(metodo) {
     );
 
     elegida.classList.add("seleccionado");
-
-    boton.style.display = "block";
+boton.style.display = "block";
 
     if (metodo === "paypal") {
         mensaje.textContent = "Has seleccionado PayPal.";
