@@ -60,6 +60,7 @@ document.addEventListener("DOMContentLoaded", () => {
 function seleccionarPago(metodo) {
 
     const mensaje = document.getElementById("metodo-elegido");
+    const boton = document.getElementById("continuar-pago");
 
     const tarjetas = document.querySelectorAll(".metodo-pago");
 
@@ -72,6 +73,8 @@ function seleccionarPago(metodo) {
     );
 
     elegida.classList.add("seleccionado");
+
+    boton.style.display = "block";
 
     if (metodo === "paypal") {
         mensaje.textContent = "Has seleccionado PayPal.";
