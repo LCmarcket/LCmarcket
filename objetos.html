@@ -12,10 +12,12 @@
 
 <header class="barra-navegacion">
     <a href="index.html" class="logo">LC MARKET</a>
+
+    <a href="carrito.html" class="boton-acceso">
+        🛒 Carrito <span id="contador-carrito">0</span>
+    </a>
 </header>
-<a href="carrito.html" class="boton-acceso">
-    🛒 Carrito <span id="contador-carrito">0</span>
-</a>
+
 <main class="seccion">
 
     <a href="index.html" class="volver">← Volver al inicio</a>
@@ -33,30 +35,30 @@
 
     <div class="productos">
 
-        <!-- MACETA DE ORO 1 -->
-       <article class="producto producto-interactivo">
+        <!-- MACETA DE ORO -->
+        <article class="producto">
 
             <div class="producto-imagen">
                 <img src="./IMG_0178.jpeg"
-                     alt="Maceta de oro "
+                     alt="Maceta de oro"
                      style="width:100%; border-radius:12px;">
             </div>
 
-            <h3>Maceta de oro </h3>
+            <h3>Maceta de oro</h3>
             <p>Objeto especial</p>
             <p>Precio: $8.00 USD</p>
-            <p>Stock 1-disponible:3 unidades</p>
+            <p>Stock disponible: 3 unidades</p>
             <span>Disponible</span>
-<button type="button"
-        onclick="agregarAlCarrito('maceta-oro')">
-    🛒 Agregar al carrito
-</button>
+
+            <button type="button"
+                    onclick="agregarAlCarrito('maceta-oro')">
+                🛒 Agregar al carrito
+            </button>
 
         </article>
 
         <!-- MACETA DE DIAMANTE -->
-        <article class="producto producto-interactivo"
-                 onclick="window.location.href='pago.html'">
+        <article class="producto">
 
             <div class="producto-imagen">
                 <img src="./IMG_0179.jpeg"
@@ -66,9 +68,14 @@
 
             <h3>Maceta de diamante</h3>
             <p>Objeto especial</p>
-            <p>Precio: $10.00</p>
-            <p>Stock 1-disponible: 1 unidad</p>
-            <span>disponible</span>
+            <p>Precio: $10.00 USD</p>
+            <p>Stock disponible: 1 unidad</p>
+            <span>Disponible</span>
+
+            <button type="button"
+                    onclick="agregarAlCarrito('maceta-diamante')">
+                🛒 Agregar al carrito
+            </button>
 
         </article>
 
@@ -88,6 +95,8 @@
 <footer>
     <p>© 2026 LC MARKET</p>
 </footer>
+
+<script src="script.js"></script>
 
 </body>
 </html>
