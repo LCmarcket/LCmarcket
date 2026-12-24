@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -5,26 +6,85 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Finalizar compra | LC MARKET</title>
     <link rel="stylesheet" href="style.css">
+
+    <style>
+        #contenido-pago {
+            display: none;
+        }
+
+        .datos-comprador {
+            background: #171525;
+            border: 1px solid #8054e9;
+            border-radius: 12px;
+            padding: 18px;
+            margin: 20px 0;
+        }
+
+        .datos-comprador p {
+            margin: 8px 0;
+        }
+
+        .boton-sesion {
+            background: #8054e9;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            padding: 10px 15px;
+            cursor: pointer;
+        }
+    </style>
 </head>
 
 <body>
 
 <header class="barra-navegacion">
+
     <a href="index.html" class="logo">LC MARKET</a>
-    <a href="carrito.html" class="boton-acceso">
-        🛒 Carrito <span id="contador-carrito">0</span>
-    </a>
+
+    <div>
+        <a href="login.html" class="boton-acceso">
+            👤 Mi cuenta
+        </a>
+
+        <a href="carrito.html" class="boton-acceso">
+            🛒 Carrito <span id="contador-carrito">0</span>
+        </a>
+    </div>
+
 </header>
 
-<main class="seccion">
+<main class="seccion" id="contenido-pago">
 
-    <a href="carrito.html" class="volver">← Volver al carrito</a>
+    <a href="carrito.html" class="volver">
+        ← Volver al carrito
+    </a>
 
     <h1>Finalizar compra</h1>
 
     <p class="descripcion-categoria">
         Revisa tu pedido antes de continuar.
     </p>
+
+    <!-- DATOS DEL COMPRADOR -->
+
+    <article class="datos-comprador">
+
+        <h2>👤 Datos del comprador</h2>
+
+        <p id="nombre-comprador">Cargando...</p>
+
+        <p id="correo-comprador"></p>
+
+        <button
+            type="button"
+            class="boton-sesion"
+            id="cerrar-sesion-pago">
+            Cerrar sesión
+        </button>
+
+    </article>
+
+    <!-- RESUMEN -->
 
     <div class="encabezado-catalogo">
         <h2>Resumen de tu pedido</h2>
@@ -34,7 +94,9 @@
     <div id="resumen-productos"></div>
 
     <article class="producto">
-        <h2 id="total-producto">Total: $0.00 USD</h2>
+        <h2 id="total-producto">
+            Total: $0.00 USD
+        </h2>
     </article>
 
     <div class="seguir-comprando">
@@ -42,6 +104,8 @@
             ← Seguir comprando
         </a>
     </div>
+
+    <!-- MÉTODOS DE PAGO -->
 
     <div class="encabezado-catalogo">
         <h2>Método de pago</h2>
@@ -59,7 +123,9 @@
                      onclick="seleccionarPago('paypal')">
 
                 <div class="producto-imagen">🅿️</div>
+
                 <h3>PayPal</h3>
+
                 <p>Para clientes internacionales.</p>
 
                 <button type="button">
@@ -72,7 +138,9 @@
                      onclick="seleccionarPago('webpay')">
 
                 <div class="producto-imagen">💳</div>
+
                 <h3>Webpay</h3>
+
                 <p>Para clientes de Chile.</p>
 
                 <button type="button">
@@ -87,17 +155,21 @@
             Selecciona un método de pago.
         </p>
 
-        <button id="continuar-pago"
-                type="button"
-                style="display:none;"
-                onclick="continuarPago()">
+        <button
+            id="continuar-pago"
+            type="button"
+            style="display:none;"
+            onclick="continuarPago()">
+
             Continuar al pago →
+
         </button>
 
     </div>
 
     <p class="descripcion-categoria">
-        Los métodos de pago están en preparación. Esta pantalla todavía no procesa cobros reales.
+        Los métodos de pago todavía están en modo de prueba.
+        No se realizarán cobros reales.
     </p>
 
 </main>
@@ -106,7 +178,58 @@
     <p>© 2026 LC MARKET</p>
 </footer>
 
-<script src="./script.js"></script>
+<!-- FIREBASE -->
+
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+
+<script src="auth.js"></script>
+
+<script src="script.js"></script>
+
+<!-- PROTECCIÓN DE COMPRA -->
+
+<script>
+
+document.addEventListener("DOMContentLoaded", () => {
+
+    lcAuth.onAuthStateChanged(usuario => {
+
+        if (!usuario) {
+
+            window.location.replace(
+                "login.html?redirect=pago.html"
+            );
+
+            return;
+        }
+
+        document.getElementById("contenido-pago").style.display =
+            "block";
+
+        document.getElementById("nombre-comprador").textContent =
+            "Usuario: " + (usuario.displayName || "Comprador");
+
+        document.getElementById("correo-comprador").textContent =
+            "Correo: " + usuario.email;
+
+        mostrarResumenCompra();
+
+    });
+
+    document.getElementById("cerrar-sesion-pago")
+        .addEventListener("click", async () => {
+
+            await cerrarSesion();
+
+            window.location.replace("index.html");
+
+        });
+
+});
+
+</script>
 
 </body>
 </html>
