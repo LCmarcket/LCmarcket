@@ -1,0 +1,334 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi cuenta | LC MARKET</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .cuenta-contenedor {
+            max-width: 430px;
+            margin: 55px auto;
+            padding: 30px;
+            background: #151520;
+            border: 1px solid #7042c8;
+            border-radius: 18px;
+            box-shadow: 0 0 25px #8054e933;
+        }
+
+        .cuenta-contenedor h1 {
+            text-align: center;
+            margin-bottom: 10px;
+            color: #b58aff;
+        }
+
+        .cuenta-descripcion {
+            text-align: center;
+            color: #aaa;
+            margin-bottom: 25px;
+        }
+
+        .cuenta-contenedor input {
+            width: 100%;
+            padding: 14px;
+            margin: 9px 0;
+            border-radius: 9px;
+            border: 1px solid #393047;
+            background: #0b0b12;
+            color: white;
+            font-size: 15px;
+        }
+
+        .cuenta-boton {
+            width: 100%;
+            padding: 14px;
+            margin-top: 15px;
+            border: none;
+            border-radius: 9px;
+            background: #8054e9;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .cuenta-boton:hover {
+            background: #986fff;
+        }
+
+        .cambiar-modo {
+            text-align: center;
+            margin-top: 20px;
+            color: #ccc;
+        }
+
+        .cambiar-modo a {
+            color: #b58aff;
+            cursor: pointer;
+        }
+
+        #mensaje-cuenta {
+            margin-top: 15px;
+            text-align: center;
+            color: #d5baff;
+            overflow-wrap: anywhere;
+        }
+
+        #sesion-activa {
+            display: none;
+            text-align: center;
+        }
+
+        .oculto {
+            display: none !important;
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="barra-navegacion">
+    <a href="index.html" class="logo">LC MARKET</a>
+    <a href="index.html" class="volver">← Volver a la tienda</a>
+</header>
+
+<main class="seccion">
+
+    <div class="cuenta-contenedor">
+
+        <div id="formulario-cuenta">
+
+            <h1 id="titulo-cuenta">Iniciar sesión</h1>
+
+            <p class="cuenta-descripcion">
+                Bienvenido a LC MARKET
+            </p>
+
+            <form id="form-cuenta">
+
+                <input
+                    type="text"
+                    id="nombre-usuario"
+                    placeholder="Nombre de usuario"
+                    autocomplete="username"
+                    class="oculto"
+                >
+
+                <input
+                    type="email"
+                    id="correo"
+                    placeholder="Correo electrónico"
+                    autocomplete="email"
+                    required
+                >
+
+                <input
+                    type="password"
+                    id="contrasena"
+                    placeholder="Contraseña"
+                    autocomplete="current-password"
+                    minlength="6"
+                    required
+                >
+
+                <button type="submit" class="cuenta-boton" id="boton-cuenta">
+                    Iniciar sesión
+                </button>
+
+            </form>
+
+            <p class="cambiar-modo">
+                <span id="texto-cambiar">¿No tienes cuenta?</span>
+                <a id="cambiar-modo">Regístrate</a>
+            </p>
+
+            <p id="mensaje-cuenta" role="status"></p>
+
+        </div>
+
+        <div id="sesion-activa">
+
+            <h1>¡Bienvenido!</h1>
+
+            <p id="nombre-sesion"></p>
+            <p id="correo-sesion"></p>
+
+            <button class="cuenta-boton" id="continuar-compra">
+                Continuar
+            </button>
+
+            <button class="cuenta-boton" id="cerrar-sesion">
+                Cerrar sesión
+            </button>
+
+        </div>
+
+    </div>
+
+</main>
+
+<footer>
+    <p>© 2026 LC MARKET</p>
+</footer>
+
+<!-- FIREBASE COMPAT -->
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+
+<!-- AUTENTICACIÓN LC MARKET -->
+<script src="auth.js"></script>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+
+    let modoRegistro = false;
+
+    const formulario = document.getElementById("form-cuenta");
+    const nombre = document.getElementById("nombre-usuario");
+    const correo = document.getElementById("correo");
+    const contrasena = document.getElementById("contrasena");
+    const titulo = document.getElementById("titulo-cuenta");
+    const boton = document.getElementById("boton-cuenta");
+    const mensaje = document.getElementById("mensaje-cuenta");
+    const formularioContenedor =
+        document.getElementById("formulario-cuenta");
+    const sesionActiva = document.getElementById("sesion-activa");
+
+    const destino = new URLSearchParams(location.search).get("redirect");
+    const paginaDestino =
+        destino && !destino.includes("://") &&
+        !destino.startsWith("//") &&
+        !destino.includes("..")
+            ? destino
+            : "index.html";
+
+    document.getElementById("cambiar-modo")
+        .addEventListener("click", () => {
+
+            modoRegistro = !modoRegistro;
+
+            titulo.textContent = modoRegistro
+                ? "Crear cuenta"
+                : "Iniciar sesión";
+
+            boton.textContent = modoRegistro
+                ? "Registrarme"
+                : "Iniciar sesión";
+
+            nombre.classList.toggle("oculto", !modoRegistro);
+            nombre.required = modoRegistro;
+
+            document.getElementById("texto-cambiar").textContent =
+                modoRegistro
+                    ? "¿Ya tienes cuenta?"
+                    : "¿No tienes cuenta?";
+
+            document.getElementById("cambiar-modo").textContent =
+                modoRegistro
+                    ? "Inicia sesión"
+                    : "Regístrate";
+
+            contrasena.value = "";
+            contrasena.autocomplete = modoRegistro
+                ? "new-password"
+                : "current-password";
+
+            mensaje.textContent = "";
+        });
+
+    formulario.addEventListener("submit", async (evento) => {
+
+        evento.preventDefault();
+
+        mensaje.textContent = "Procesando...";
+        boton.disabled = true;
+
+        let resultado;
+
+        if (modoRegistro) {
+
+            if (!nombre.value.trim()) {
+                mensaje.textContent = "Escribe tu nombre de usuario.";
+                boton.disabled = false;
+                return;
+            }
+
+            resultado = await registrarUsuario(
+                nombre.value,
+                correo.value,
+                contrasena.value
+            );
+
+        } else {
+
+            resultado = await iniciarSesion(
+                correo.value,
+                contrasena.value
+            );
+        }
+
+        boton.disabled = false;
+
+        if (resultado.correcto) {
+            location.href = paginaDestino;
+        } else {
+            mensaje.textContent = traducirError(resultado.mensaje);
+        }
+    });
+
+    function traducirError(error) {
+        if (error.includes("email-already-in-use"))
+            return "Este correo ya tiene una cuenta.";
+
+        if (error.includes("invalid-email"))
+            return "El correo electrónico no es válido.";
+
+        if (error.includes("weak-password"))
+            return "La contraseña debe tener al menos 6 caracteres.";
+
+        if (error.includes("invalid-credential") ||
+            error.includes("wrong-password") ||
+            error.includes("user-not-found"))
+            return "Correo o contraseña incorrectos.";
+
+        return "No se pudo completar la operación. Revisa los datos e inténtalo nuevamente.";
+    }
+
+    lcAuth.onAuthStateChanged(usuario => {
+
+        if (usuario) {
+
+            formularioContenedor.classList.add("oculto");
+            sesionActiva.style.display = "block";
+
+            document.getElementById("nombre-sesion").textContent =
+                "Usuario: " + (usuario.displayName || "Comprador");
+
+            document.getElementById("correo-sesion").textContent =
+                usuario.email || "";
+
+        } else {
+
+            formularioContenedor.classList.remove("oculto");
+            sesionActiva.style.display = "none";
+        }
+    });
+
+    document.getElementById("continuar-compra")
+        .addEventListener("click", () => {
+            location.href = paginaDestino;
+        });
+
+    document.getElementById("cerrar-sesion")
+        .addEventListener("click", async () => {
+            await cerrarSesion();
+            location.href = "index.html";
+        });
+
+});
+</script>
+
+</body>
+</html>
