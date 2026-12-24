@@ -1,4 +1,3 @@
-
 /* =================================
    LC MARKET - FUNCIONES PRINCIPALES
    ================================= */
@@ -27,7 +26,7 @@ const productosLC = {
     }
 };
 
-// OBTENER CARRITO GUARDADO
+// OBTENER CARRITO
 function obtenerCarrito() {
     try {
         return JSON.parse(localStorage.getItem("lc-carrito")) || {};
@@ -48,10 +47,10 @@ function agregarAlCarrito(id) {
     if (!producto) return;
 
     const carrito = obtenerCarrito();
-    const cantidadActual = carrito[id] || 0;
+    const cantidadActual = Number(carrito[id]) || 0;
 
     if (cantidadActual >= producto.stock) {
-        alert("No hay más stock disponible de este producto.");
+        alert("No hay más stock disponible.");
         return;
     }
 
@@ -68,11 +67,11 @@ function actualizarContador() {
     const carrito = obtenerCarrito();
 
     const total = Object.values(carrito).reduce(
-        (suma, cantidad) => suma + cantidad, 0
+        (suma, cantidad) => suma + Number(cantidad || 0), 0
     );
 
-    document.querySelectorAll("#contador-carrito").forEach(contador => {
-        contador.textContent = total;
+    document.querySelectorAll("#contador-carrito").forEach(elemento => {
+        elemento.textContent = total;
     });
 }
 
@@ -84,12 +83,13 @@ function mostrarCarrito() {
     if (!lista || !totalElemento) return;
 
     const carrito = obtenerCarrito();
+
     let total = 0;
     let contenido = "";
 
     for (const id in carrito) {
         const producto = productosLC[id];
-        const cantidad = carrito[id];
+        const cantidad = Number(carrito[id]) || 0;
 
         if (!producto || cantidad <= 0) continue;
 
@@ -103,32 +103,22 @@ function mostrarCarrito() {
                 <p>Subtotal: $${subtotal.toFixed(2)} USD</p>
 
                 <div class="controles-cantidad">
-                    <button type="button"
-                        onclick="cambiarCantidad('${id}', -1)">
-                        −
-                    </button>
-
+                    <button type="button" onclick="cambiarCantidad('${id}', -1)">−</button>
                     <span>${cantidad}</span>
-
-                    <button type="button"
-                        onclick="cambiarCantidad('${id}', 1)">
-                        +
-                    </button>
+                    <button type="button" onclick="cambiarCantidad('${id}', 1)">+</button>
                 </div>
 
-                <button type="button"
-                    onclick="eliminarProducto('${id}')">
+                <button type="button" onclick="eliminarProducto('${id}')">
                     Eliminar
                 </button>
             </article>
         `;
     }
 
-    lista.innerHTML = contenido || 
+    lista.innerHTML = contenido ||
         "<p>Tu carrito está vacío. ¡Agrega algunos productos!</p>";
 
-    totalElemento.textContent =
-        "Total: $" + total.toFixed(2) + " USD";
+    totalElemento.textContent = "Total: $" + total.toFixed(2) + " USD";
 
     actualizarContador();
 }
@@ -140,7 +130,7 @@ function cambiarCantidad(id, cambio) {
 
     if (!producto || !carrito[id]) return;
 
-    const nuevaCantidad = carrito[id] + cambio;
+    const nuevaCantidad = Number(carrito[id]) + cambio;
 
     if (nuevaCantidad <= 0) {
         delete carrito[id];
@@ -172,9 +162,9 @@ function vaciarCarrito() {
     localStorage.removeItem("lc-carrito");
     mostrarCarrito();
 }
-// MOSTRAR RESUMEN AUTOMÁTICO DE LA COMPRA
-function mostrarResumenCompra() {
 
+// MOSTRAR RESUMEN DE COMPRA
+function mostrarResumenCompra() {
     const contenedor = document.getElementById("resumen-productos");
     const totalElemento = document.getElementById("total-producto");
 
@@ -186,9 +176,8 @@ function mostrarResumenCompra() {
     let contenido = "";
 
     for (const id in carrito) {
-
         const producto = productosLC[id];
-        const cantidad = carrito[id];
+        const cantidad = Number(carrito[id]) || 0;
 
         if (!producto || cantidad <= 0) continue;
 
@@ -206,9 +195,8 @@ function mostrarResumenCompra() {
     }
 
     if (contenido === "") {
-        contenedor.innerHTML = `
-            <p>Tu carrito está vacío. Agrega productos antes de continuar.</p>
-        `;
+        contenedor.innerHTML =
+            "<p>Tu carrito está vacío. Agrega productos antes de continuar.</p>";
     } else {
         contenedor.innerHTML = contenido;
     }
@@ -216,7 +204,8 @@ function mostrarResumenCompra() {
     totalElemento.textContent =
         "Total: $" + total.toFixed(2) + " USD";
 }
-// CONTINUAR CON LA COMPRA
+
+// FINALIZAR COMPRA
 function finalizarCompra() {
     const carrito = obtenerCarrito();
 
@@ -228,27 +217,55 @@ function finalizarCompra() {
     window.location.href = "pago.html";
 }
 
-/* =================================
-   LC MARKET - FUNCIONES PRINCIPALES
-   ================================= */
+// SELECCIONAR MÉTODO DE PAGO
+function seleccionarPago(metodo) {
+    const mensaje = document.getElementById("metodo-elegido");
+    const boton = document.getElementById("continuar-pago");
+    const tarjetas = document.querySelectorAll(".metodo-pago");
 
+    tarjetas.forEach(tarjeta => {
+        tarjeta.classList.remove("seleccionado");
+    });
+
+    const elegida = document.querySelector(
+        `.metodo-pago[onclick="seleccionarPago('${metodo}')"]`
+    );
+
+    if (!elegida || !boton || !mensaje) return;
+
+    elegida.classList.add("seleccionado");
+    boton.style.display = "block";
+
+    mensaje.textContent = metodo === "paypal"
+        ? "Has seleccionado PayPal."
+        : "Has seleccionado Webpay.";
+}
+
+// CONTINUAR PAGO - DEMOSTRACIÓN
+function continuarPago() {
+    alert("Esta función está en modo de prueba. No se realizará ningún cobro.");
+}
+
+// ACTUALIZAR MONEDA
+function actualizarMoneda() {
+    const moneda = document.getElementById("moneda");
+
+    if (!moneda) return;
+
+    const mensaje = document.getElementById("metodo-elegido");
+
+    if (mensaje) {
+        mensaje.textContent = moneda.value === "CLP"
+            ? "Moneda seleccionada: Pesos chilenos (CLP)."
+            : "Moneda seleccionada: Dólares estadounidenses (USD).";
+    }
+}
+
+// BOTÓN VOLVER ARRIBA
 document.addEventListener("DOMContentLoaded", () => {
 
-    console.log("LC Market iniciado correctamente.");
+    console.log("LC MARKET iniciado correctamente.");
 
-    // Actualizar año del pie de página
-    const piePagina = document.querySelector("footer");
-
-    if (piePagina) {
-        const derechos = piePagina.querySelectorAll("p");
-
-        if (derechos.length > 1) {
-            derechos[1].textContent =
-                `© ${new Date().getFullYear()} LC Market. Todos los derechos reservados.`;
-        }
-    }
-
-    // Botón para volver al inicio
     const botonInicio = document.createElement("button");
 
     botonInicio.textContent = "↑";
@@ -284,10 +301,10 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     });
 
-    // Preparar carrito
     actualizarContador();
     mostrarCarrito();
-mostrarResumenCompra();
+    mostrarResumenCompra();
+
     const botonVaciar = document.getElementById("vaciar-carrito");
     const botonFinalizar = document.getElementById("finalizar-compra");
 
@@ -298,56 +315,4 @@ mostrarResumenCompra();
     if (botonFinalizar) {
         botonFinalizar.addEventListener("click", finalizarCompra);
     }
-
 });
-
-// SELECCIONAR MÉTODO DE PAGO
-function seleccionarPago(metodo) {
-
-    const mensaje = document.getElementById("metodo-elegido");
-    const boton = document.getElementById("continuar-pago");
-    const tarjetas = document.querySelectorAll(".metodo-pago");
-
-    tarjetas.forEach(tarjeta => {
-        tarjeta.classList.remove("seleccionado");
-    });
-
-    const elegida = document.querySelector(
-        `.metodo-pago[onclick="seleccionarPago('${metodo}')"]`
-    );
-
-    if (!elegida || !boton || !mensaje) return;
-
-    elegida.classList.add("seleccionado");
-    boton.style.display = "block";
-
-    mensaje.textContent = metodo === "paypal"
-        ? "Has seleccionado PayPal."
-        : "Has seleccionado Webpay.";
-}
-
-// CONTINUAR PAGO (MODO DE PRUEBA)
-function continuarPago() {
-    alert("Esta función está en modo de prueba. No se realizará ningún cobro.");
-}
-
-/* =================================
-   LC MARKET - SELECTOR DE MONEDA
-   ================================= */
-
-function actualizarMoneda() {
-
-    const moneda = document.getElementById("moneda");
-
-    if (!moneda) return;
-
-    const seleccion = moneda.value;
-
-    const mensaje = document.getElementById("metodo-elegido");
-
-    if (mensaje) {
-        mensaje.textContent = seleccion === "CLP"
-            ? "Moneda seleccionada: Pesos chilenos (CLP)."
-            : "Moneda seleccionada: Dólares estadounidenses (USD).";
-    }
-}
