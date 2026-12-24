@@ -19,10 +19,19 @@ const productosLC = {
         precio: 2,
         stock: 1
     },
-    "rpg": {
+        "rpg": {
         nombre: "RPG",
         precio: 3,
         stock: 1
+    },
+
+    "cuenta-especial-001": {
+        nombre: "Cuenta Especial #001 - Pesca 72",
+        precio: 7,
+        stock: 1,
+        categoria: "Especiales",
+        nivelPesca: 72,
+        nivelTotal: 58
     }
 };
 
