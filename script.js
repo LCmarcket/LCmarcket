@@ -215,7 +215,8 @@ function mostrarResumenCompra() {
 }
 
 // FINALIZAR COMPRA
-function finalizarCompra() {
+
+async function finalizarCompra() {
     const carrito = obtenerCarrito();
 
     if (Object.keys(carrito).length === 0) {
@@ -223,8 +224,29 @@ function finalizarCompra() {
         return;
     }
 
+    if (!window.lcAuth) {
+        window.location.href = "login.html?redirect=pago.html";
+        return;
+    }
+
+    const usuario = await new Promise((resolve, reject) => {
+        const cancelar = window.lcAuth.onAuthStateChanged(
+            usuario => {
+                cancelar();
+                resolve(usuario);
+            },
+            error => reject(error)
+        );
+    });
+
+    if (!usuario) {
+        window.location.href = "login.html?redirect=pago.html";
+        return;
+    }
+
     window.location.href = "pago.html";
 }
+
 
 // SELECCIONAR MÉTODO DE PAGO
 function seleccionarPago(metodo) {
