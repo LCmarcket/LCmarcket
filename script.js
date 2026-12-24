@@ -172,7 +172,50 @@ function vaciarCarrito() {
     localStorage.removeItem("lc-carrito");
     mostrarCarrito();
 }
+// MOSTRAR RESUMEN AUTOMÁTICO DE LA COMPRA
+function mostrarResumenCompra() {
 
+    const contenedor = document.getElementById("resumen-productos");
+    const totalElemento = document.getElementById("total-producto");
+
+    if (!contenedor || !totalElemento) return;
+
+    const carrito = obtenerCarrito();
+
+    let total = 0;
+    let contenido = "";
+
+    for (const id in carrito) {
+
+        const producto = productosLC[id];
+        const cantidad = carrito[id];
+
+        if (!producto || cantidad <= 0) continue;
+
+        const subtotal = producto.precio * cantidad;
+        total += subtotal;
+
+        contenido += `
+            <article class="producto">
+                <h3>${producto.nombre}</h3>
+                <p>Precio unitario: $${producto.precio.toFixed(2)} USD</p>
+                <p>Cantidad: ${cantidad}</p>
+                <p>Subtotal: $${subtotal.toFixed(2)} USD</p>
+            </article>
+        `;
+    }
+
+    if (contenido === "") {
+        contenedor.innerHTML = `
+            <p>Tu carrito está vacío. Agrega productos antes de continuar.</p>
+        `;
+    } else {
+        contenedor.innerHTML = contenido;
+    }
+
+    totalElemento.textContent =
+        "Total: $" + total.toFixed(2) + " USD";
+}
 // CONTINUAR CON LA COMPRA
 function finalizarCompra() {
     const carrito = obtenerCarrito();
