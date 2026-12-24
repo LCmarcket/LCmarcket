@@ -1,0 +1,53 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi carrito | LC MARKET</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header class="barra-navegacion">
+    <a href="index.html" class="logo">LC MARKET</a>
+    <a href="carrito.html" class="boton-acceso">
+        🛒 Carrito <span id="contador-carrito">0</span>
+    </a>
+</header>
+
+<main class="seccion">
+
+    <a href="index.html" class="volver">← Seguir comprando</a>
+
+    <h1>🛒 Mi carrito</h1>
+
+    <p class="descripcion-categoria">
+        Revisa tus productos antes de continuar.
+    </p>
+
+    <div id="lista-carrito"></div>
+
+    <article class="producto">
+        <h2 id="total-carrito">Total: $0.00 USD</h2>
+
+        <button id="vaciar-carrito" type="button">
+            Vaciar carrito
+        </button>
+
+        <button id="finalizar-compra" type="button">
+            Continuar con la compra →
+        </button>
+    </article>
+
+</main>
+
+<footer>
+    <p>© 2026 LC MARKET</p>
+</footer>
+
+<script src="script.js"></script>
+
+</body>
+</html>
