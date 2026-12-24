@@ -287,7 +287,7 @@ document.addEventListener("DOMContentLoaded", () => {
     // Preparar carrito
     actualizarContador();
     mostrarCarrito();
-
+mostrarResumenCompra();
     const botonVaciar = document.getElementById("vaciar-carrito");
     const botonFinalizar = document.getElementById("finalizar-compra");
 
