@@ -3,6 +3,192 @@
    LC MARKET - FUNCIONES PRINCIPALES
    ================================= */
 
+// PRODUCTOS DE LA TIENDA
+const productosLC = {
+    "maceta-oro": {
+        nombre: "Maceta de oro",
+        precio: 8,
+        stock: 3
+    },
+    "maceta-diamante": {
+        nombre: "Maceta de diamante",
+        precio: 10,
+        stock: 1
+    },
+    "ak47": {
+        nombre: "AK-47",
+        precio: 2,
+        stock: 1
+    },
+    "rpg": {
+        nombre: "RPG",
+        precio: 3,
+        stock: 1
+    }
+};
+
+// OBTENER CARRITO GUARDADO
+function obtenerCarrito() {
+    try {
+        return JSON.parse(localStorage.getItem("lc-carrito")) || {};
+    } catch {
+        return {};
+    }
+}
+
+// GUARDAR CARRITO
+function guardarCarrito(carrito) {
+    localStorage.setItem("lc-carrito", JSON.stringify(carrito));
+}
+
+// AGREGAR PRODUCTO
+function agregarAlCarrito(id) {
+    const producto = productosLC[id];
+
+    if (!producto) return;
+
+    const carrito = obtenerCarrito();
+    const cantidadActual = carrito[id] || 0;
+
+    if (cantidadActual >= producto.stock) {
+        alert("No hay más stock disponible de este producto.");
+        return;
+    }
+
+    carrito[id] = cantidadActual + 1;
+
+    guardarCarrito(carrito);
+    actualizarContador();
+
+    alert(producto.nombre + " agregado al carrito.");
+}
+
+// ACTUALIZAR CONTADOR
+function actualizarContador() {
+    const carrito = obtenerCarrito();
+
+    const total = Object.values(carrito).reduce(
+        (suma, cantidad) => suma + cantidad, 0
+    );
+
+    document.querySelectorAll("#contador-carrito").forEach(contador => {
+        contador.textContent = total;
+    });
+}
+
+// MOSTRAR CARRITO
+function mostrarCarrito() {
+    const lista = document.getElementById("lista-carrito");
+    const totalElemento = document.getElementById("total-carrito");
+
+    if (!lista || !totalElemento) return;
+
+    const carrito = obtenerCarrito();
+    let total = 0;
+    let contenido = "";
+
+    for (const id in carrito) {
+        const producto = productosLC[id];
+        const cantidad = carrito[id];
+
+        if (!producto || cantidad <= 0) continue;
+
+        const subtotal = producto.precio * cantidad;
+        total += subtotal;
+
+        contenido += `
+            <article class="producto">
+                <h3>${producto.nombre}</h3>
+                <p>Precio: $${producto.precio.toFixed(2)} USD</p>
+                <p>Subtotal: $${subtotal.toFixed(2)} USD</p>
+
+                <div class="controles-cantidad">
+                    <button type="button"
+                        onclick="cambiarCantidad('${id}', -1)">
+                        −
+                    </button>
+
+                    <span>${cantidad}</span>
+
+                    <button type="button"
+                        onclick="cambiarCantidad('${id}', 1)">
+                        +
+                    </button>
+                </div>
+
+                <button type="button"
+                    onclick="eliminarProducto('${id}')">
+                    Eliminar
+                </button>
+            </article>
+        `;
+    }
+
+    lista.innerHTML = contenido || 
+        "<p>Tu carrito está vacío. ¡Agrega algunos productos!</p>";
+
+    totalElemento.textContent =
+        "Total: $" + total.toFixed(2) + " USD";
+
+    actualizarContador();
+}
+
+// CAMBIAR CANTIDAD
+function cambiarCantidad(id, cambio) {
+    const carrito = obtenerCarrito();
+    const producto = productosLC[id];
+
+    if (!producto || !carrito[id]) return;
+
+    const nuevaCantidad = carrito[id] + cambio;
+
+    if (nuevaCantidad <= 0) {
+        delete carrito[id];
+    } else if (nuevaCantidad > producto.stock) {
+        alert("No hay más stock disponible.");
+        return;
+    } else {
+        carrito[id] = nuevaCantidad;
+    }
+
+    guardarCarrito(carrito);
+    mostrarCarrito();
+}
+
+// ELIMINAR PRODUCTO
+function eliminarProducto(id) {
+    const carrito = obtenerCarrito();
+
+    delete carrito[id];
+
+    guardarCarrito(carrito);
+    mostrarCarrito();
+}
+
+// VACIAR CARRITO
+function vaciarCarrito() {
+    if (!confirm("¿Quieres vaciar todo el carrito?")) return;
+
+    localStorage.removeItem("lc-carrito");
+    mostrarCarrito();
+}
+
+// CONTINUAR CON LA COMPRA
+function finalizarCompra() {
+    const carrito = obtenerCarrito();
+
+    if (Object.keys(carrito).length === 0) {
+        alert("Tu carrito está vacío.");
+        return;
+    }
+
+    window.location.href = "pago.html";
+}
+
+/* =================================
+   LC MARKET - FUNCIONES PRINCIPALES
+   ================================= */
+
 document.addEventListener("DOMContentLoaded", () => {
 
     console.log("LC Market iniciado correctamente.");
@@ -55,9 +241,24 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     });
 
+    // Preparar carrito
+    actualizarContador();
+    mostrarCarrito();
+
+    const botonVaciar = document.getElementById("vaciar-carrito");
+    const botonFinalizar = document.getElementById("finalizar-compra");
+
+    if (botonVaciar) {
+        botonVaciar.addEventListener("click", vaciarCarrito);
+    }
+
+    if (botonFinalizar) {
+        botonFinalizar.addEventListener("click", finalizarCompra);
+    }
+
 });
 
-// Seleccionar método de pago
+// SELECCIONAR MÉTODO DE PAGO
 function seleccionarPago(metodo) {
 
     const mensaje = document.getElementById("metodo-elegido");
@@ -82,10 +283,11 @@ function seleccionarPago(metodo) {
         : "Has seleccionado Webpay.";
 }
 
-// Continuar (modo de prueba)
+// CONTINUAR PAGO (MODO DE PRUEBA)
 function continuarPago() {
     alert("Esta función está en modo de prueba. No se realizará ningún cobro.");
 }
+
 /* =================================
    LC MARKET - SELECTOR DE MONEDA
    ================================= */
