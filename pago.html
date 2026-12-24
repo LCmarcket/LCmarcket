@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -12,113 +11,93 @@
 
 <header class="barra-navegacion">
     <a href="index.html" class="logo">LC MARKET</a>
+    <a href="carrito.html" class="boton-acceso">
+        🛒 Carrito <span id="contador-carrito">0</span>
+    </a>
 </header>
 
 <main class="seccion">
 
-    <a href="objetos.html" class="volver">← Volver al catálogo</a>
+    <a href="carrito.html" class="volver">← Volver al carrito</a>
 
     <h1>Finalizar compra</h1>
+
     <p class="descripcion-categoria">
-        Revisa tu pedido y selecciona un método de pago.
+        Revisa tu pedido antes de continuar.
     </p>
 
     <div class="encabezado-catalogo">
-        <h2>Resumen del pedido</h2>
-        <span>Demostración</span>
+        <h2>Resumen de tu pedido</h2>
+        <span>LC MARKET</span>
     </div>
 
-    <article class="producto resumen-pedido">
+    <div id="resumen-productos"></div>
 
-    <div class="producto-imagen logo-pago">
-    <img src="https://raw.githubusercontent.com/LCmarcket/LCmarcket/main/BFB25058-3671-40D8-B3FC-7338C60FED81.png" alt="Logo LC MARKET">
-</div>
+    <article class="producto">
+        <h2 id="total-producto">Total: $0.00 USD</h2>
+    </article>
 
-    <h3>Resumen de tu compra</h3>
+    <div class="seguir-comprando">
+        <a href="objetos.html" class="boton-seguir">
+            ← Seguir comprando
+        </a>
+    </div>
 
-    <p id="nombre-producto">
-        Producto seleccionado
-    </p>
-
-    <p id="cantidad-producto">
-        Cantidad: 1
-    </p>
-
-    <p id="precio-producto">
-        Precio: Por definir
-    </p>
-
-    <div class="divider-pago"></div>
-
-    <h2 id="total-producto">
-        Total: Por definir
-    </h2>
-
-</article>
-<div class="seguir-comprando">
-    <a href="index.html" class="boton-seguir">
-        ← Seguir comprando
-    </a>
-</div>
     <div class="encabezado-catalogo">
         <h2>Método de pago</h2>
     </div>
-<p class="descripcion-categoria">
-    Selecciona la moneda y el método que prefieras.
-</p>
-    <div class="selector-moneda">
 
-    <label for="moneda">Moneda de pago:</label>
+    <p class="descripcion-categoria">
+        Selecciona tu método de pago preferido.
+    </p>
 
-    <select id="moneda" onchange="actualizarMoneda()">
-        <option value="CLP">Pesos chilenos (CLP)</option>
-        <option value="USD">Dólares estadounidenses (USD)</option>
-    </select>
-
-</div>
-
-<div class="productos">
+    <div class="productos">
 
         <div class="metodos-pago">
 
-    <article class="producto metodo-pago"
-             onclick="seleccionarPago('paypal')">
+            <article class="producto metodo-pago"
+                     onclick="seleccionarPago('paypal')">
 
-        <div class="producto-imagen">🅿️</div>
-        <h3>PayPal</h3>
-        <p>Para clientes internacionales.</p>
-        <button type="button"
-        onclick="seleccionarPago('paypal')">
-    Seleccionar PayPal
-</button>
+                <div class="producto-imagen">🅿️</div>
+                <h3>PayPal</h3>
+                <p>Para clientes internacionales.</p>
 
-    </article>
+                <button type="button">
+                    Seleccionar PayPal
+                </button>
 
-    <article class="producto metodo-pago"
-             onclick="seleccionarPago('webpay')">
+            </article>
 
-        <div class="producto-imagen">💳</div>
-        <h3>Webpay</h3>
-        <p>Para clientes de Chile.</p>
-<button type="button"
-        onclick="seleccionarPago('webpay')">
-    Seleccionar Webpay
-</button>
-    </article>
+            <article class="producto metodo-pago"
+                     onclick="seleccionarPago('webpay')">
 
-</div>
+                <div class="producto-imagen">💳</div>
+                <h3>Webpay</h3>
+                <p>Para clientes de Chile.</p>
 
-<p id="metodo-elegido">Selecciona un método de pago.</p>
-<button id="continuar-pago"
-        type="button"
-        style="display: none;"
-        onclick="continuarPago()">
-    Continuar al pago →
-</button>
+                <button type="button">
+                    Seleccionar Webpay
+                </button>
+
+            </article>
+
+        </div>
+
+        <p id="metodo-elegido">
+            Selecciona un método de pago.
+        </p>
+
+        <button id="continuar-pago"
+                type="button"
+                style="display:none;"
+                onclick="continuarPago()">
+            Continuar al pago →
+        </button>
+
     </div>
 
     <p class="descripcion-categoria">
-        Esta pantalla es una demostración. No procesa pagos reales.
+        Los métodos de pago están en preparación. Esta pantalla todavía no procesa cobros reales.
     </p>
 
 </main>
@@ -126,6 +105,8 @@
 <footer>
     <p>© 2026 LC MARKET</p>
 </footer>
-    <script src="./script.js"></script>
+
+<script src="./script.js"></script>
+
 </body>
 </html>
