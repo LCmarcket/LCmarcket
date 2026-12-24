@@ -11,15 +11,26 @@
 <body>
 
 <header class="barra-navegacion">
+
     <a href="index.html" class="logo">LC MARKET</a>
-    <a href="carrito.html" class="boton-acceso">
-        🛒 Carrito <span id="contador-carrito">0</span>
-    </a>
+
+    <div>
+        <a href="login.html" class="boton-acceso">
+            👤 Mi cuenta
+        </a>
+
+        <a href="carrito.html" class="boton-acceso">
+            🛒 Carrito <span id="contador-carrito">0</span>
+        </a>
+    </div>
+
 </header>
 
 <main class="seccion">
 
-    <a href="index.html" class="volver">← Seguir comprando</a>
+    <a href="index.html" class="volver">
+        ← Seguir comprando
+    </a>
 
     <h1>🛒 Mi carrito</h1>
 
@@ -30,15 +41,23 @@
     <div id="lista-carrito"></div>
 
     <article class="producto">
-        <h2 id="total-carrito">Total: $0.00 USD</h2>
 
-        <button id="vaciar-carrito" type="button">
+        <h2 id="total-carrito">
+            Total: $0.00 USD
+        </h2>
+
+        <button
+            id="vaciar-carrito"
+            type="button">
             Vaciar carrito
         </button>
 
-        <button id="finalizar-compra" type="button">
+        <button
+            id="finalizar-compra"
+            type="button">
             Continuar con la compra →
         </button>
+
     </article>
 
 </main>
@@ -47,6 +66,14 @@
     <p>© 2026 LC MARKET</p>
 </footer>
 
+<!-- FIREBASE -->
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+
+<!-- AUTENTICACIÓN -->
+<script src="auth.js"></script>
+
+<!-- FUNCIONES DE LA TIENDA -->
 <script src="script.js"></script>
 
 </body>
