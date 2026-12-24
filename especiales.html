@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -7,60 +6,42 @@
     <title>Especiales | LC MARKET</title>
     <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
-
 <header class="barra-navegacion">
     <a href="index.html" class="logo">LC MARKET</a>
+    <a href="carrito.html" class="volver">
+        🛒 Carrito <span id="contador-carrito">0</span>
+    </a>
 </header>
-
 <main class="seccion">
-
     <a href="index.html" class="volver">← Volver al inicio</a>
-
-    <h1>⭐ Especiales BlockSpin</h1>
+    <h1>⭐ Cuentas Especiales BlockSpin</h1>
     <p class="descripcion-categoria">
-        Explora los artículos especiales de BlockSpin.
+        Encuentra cuentas con niveles y habilidades especiales.
     </p>
-
     <div class="encabezado-catalogo">
         <h2>Inventario disponible</h2>
-        <span>Catálogo de demostración</span>
+        <span>Cuentas disponibles</span>
     </div>
-
     <div class="productos">
-
         <article class="producto">
             <div class="producto-imagen">⭐</div>
-            <h3>Especial #001</h3>
-            <p>Nombre: Por confirmar</p>
-            <p>Precio: Por confirmar</p>
-            <span>En preparación</span>
+            <h3>Cuenta Especial #001</h3>
+            <p>Nivel de pesca: <strong>72</strong></p>
+            <p>Nivel total: <strong>58</strong></p>
+            <p>Precio: <strong>$7.00 USD</strong></p>
+            <p>Stock: <strong>1 unidad</strong></p>
+            <button
+                class="boton-comprar"
+                onclick="agregarAlCarrito('cuenta-especial-001')">
+                🛒 Agregar al carrito
+            </button>
         </article>
-
-        <article class="producto">
-            <div class="producto-imagen">💎</div>
-            <h3>Especial #002</h3>
-            <p>Nombre: Por confirmar</p>
-            <p>Precio: Por confirmar</p>
-            <span>En preparación</span>
-        </article>
-
-        <article class="producto">
-            <div class="producto-imagen">🏆</div>
-            <h3>Especial #003</h3>
-            <p>Nombre: Por confirmar</p>
-            <p>Precio: Por confirmar</p>
-            <span>En preparación</span>
-        </article>
-
     </div>
-
 </main>
-
 <footer>
     <p>© 2026 LC MARKET</p>
 </footer>
-
+<script src="script.js"></script>
 </body>
 </html>
