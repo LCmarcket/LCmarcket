@@ -12,63 +12,78 @@
 
 <header class="barra-navegacion">
     <a href="index.html" class="logo">LC MARKET</a>
+
+    <a href="carrito.html" class="boton-acceso">
+        🛒 Carrito <span id="contador-carrito">0</span>
+    </a>
 </header>
-<a href="carrito.html" class="boton-acceso">
-    🛒 Carrito <span id="contador-carrito">0</span>
-</a>
+
 <main class="seccion">
 
     <a href="index.html" class="volver">← Volver al inicio</a>
 
     <h1>🔫 Armas BlockSpin</h1>
+
     <p class="descripcion-categoria">
         Explora el inventario de armas de BlockSpin.
     </p>
 
     <div class="encabezado-catalogo">
         <h2>Inventario disponible</h2>
-        <span>Catálogo de demostración</span>
+        <span>Catálogo LC MARKET</span>
     </div>
 
-    
-<div class="productos">
+    <div class="productos">
 
-    <!-- AK-47 -->
-    <article class="producto producto-interactivo"
-         onclick="window.location.href='pago.html'">
-        <div class="producto-imagen">
-            <img src="https://raw.githubusercontent.com/LCmarcket/LCmarcket/main/IMG_0181.jpeg"
-                 alt="AK-47">
-        </div>
-        <h3>AK-47</h3>
-        <p>Precio: $2.00</p>
-        <p>Stock disponible: 1 unidad</p>
-        <span>Disponible</span>
-    </article>
+        <!-- AK-47 -->
+        <article class="producto">
 
-    <!-- RPG -->
-    <article class="producto producto-interactivo"
-         onclick="window.location.href='pago.html'">
-        <div class="producto-imagen">
-            <img src="https://raw.githubusercontent.com/LCmarcket/LCmarcket/main/IMG_0180.jpeg"
-                 alt="RPG">
-        </div>
-        <h3>RPG</h3>
-        <p>Precio: $3.00</p>
-        <p>Stock disponible: 1 unidad</p>
-        <span>Disponible</span>
-    </article>
+            <div class="producto-imagen">
+                <img src="https://raw.githubusercontent.com/LCmarcket/LCmarcket/main/IMG_0181.jpeg"
+                     alt="AK-47">
+            </div>
 
-</div>
+            <h3>AK-47</h3>
+            <p>Precio: $2.00 USD</p>
+            <p>Stock disponible: 1 unidad</p>
+            <span>Disponible</span>
 
+            <button type="button"
+                    onclick="agregarAlCarrito('ak47')">
+                🛒 Agregar al carrito
+            </button>
 
+        </article>
 
+        <!-- RPG -->
+        <article class="producto">
+
+            <div class="producto-imagen">
+                <img src="https://raw.githubusercontent.com/LCmarcket/LCmarcket/main/IMG_0180.jpeg"
+                     alt="RPG">
+            </div>
+
+            <h3>RPG</h3>
+            <p>Precio: $3.00 USD</p>
+            <p>Stock disponible: 1 unidad</p>
+            <span>Disponible</span>
+
+            <button type="button"
+                    onclick="agregarAlCarrito('rpg')">
+                🛒 Agregar al carrito
+            </button>
+
+        </article>
+
+    </div>
 
 </main>
 
 <footer>
     <p>© 2026 LC MARKET</p>
 </footer>
+
+<script src="script.js"></script>
 
 </body>
 </html>
