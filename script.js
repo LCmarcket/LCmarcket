@@ -347,3 +347,37 @@ document.addEventListener("DOMContentLoaded", () => {
         botonFinalizar.addEventListener("click", finalizarCompra);
     }
 });
+
+/* =================================
+   LC MARKET - INVENTARIO FIRESTORE
+   ================================= */
+
+async function cargarInventarioFirebase() {
+    if (!window.lcDB) {
+        console.error("Firebase no está conectado.");
+        return;
+    }
+
+    try {
+        const resultado = await window.lcDB
+            .collection("productos")
+            .get();
+
+        resultado.forEach((documento) => {
+            const productoFirebase = documento.data();
+
+            if (productosLC[documento.id]) {
+                productosLC[documento.id].stock =
+                    productoFirebase.stock;
+            }
+        });
+
+        console.log("Inventario cargado desde Firebase.");
+    } catch (error) {
+        console.error("Error al cargar inventario:", error);
+    }
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+    cargarInventarioFirebase();
+});
