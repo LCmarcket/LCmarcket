@@ -7,22 +7,29 @@ const productosLC = {
     "maceta-oro": {
         nombre: "Maceta de oro",
         precio: 8,
-        stock: 3
+        stock: 3,
+        categoria: "Objetos"
     },
+
     "maceta-diamante": {
         nombre: "Maceta de diamante",
         precio: 10,
-        stock: 1
+        stock: 1,
+        categoria: "Objetos"
     },
+
     "ak47": {
         nombre: "AK-47",
         precio: 2,
-        stock: 1
+        stock: 1,
+        categoria: "Armas"
     },
-        "rpg": {
+
+    "rpg": {
         nombre: "RPG",
         precio: 3,
-        stock: 1
+        stock: 1,
+        categoria: "Armas"
     },
 
     "cuenta-especial-001": {
@@ -34,6 +41,17 @@ const productosLC = {
         nivelTotal: 58
     }
 };
+
+// ESCAPAR TEXTO HTML
+function escaparHTML(texto) {
+    return String(texto ?? "").replace(/[&<>"']/g, caracter => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#039;"
+    })[caracter]);
+}
 
 // OBTENER CARRITO
 function obtenerCarrito() {
@@ -53,12 +71,15 @@ function guardarCarrito(carrito) {
 function agregarAlCarrito(id) {
     const producto = productosLC[id];
 
-    if (!producto) return;
+    if (!producto) {
+        alert("Este producto no está disponible.");
+        return;
+    }
 
     const carrito = obtenerCarrito();
     const cantidadActual = Number(carrito[id]) || 0;
 
-    if (cantidadActual >= producto.stock) {
+    if (producto.stock <= 0 || cantidadActual >= producto.stock) {
         alert("No hay más stock disponible.");
         return;
     }
@@ -67,6 +88,8 @@ function agregarAlCarrito(id) {
 
     guardarCarrito(carrito);
     actualizarContador();
+    mostrarCarrito();
+    mostrarResumenCompra();
 
     alert(producto.nombre + " agregado al carrito.");
 }
@@ -76,11 +99,59 @@ function actualizarContador() {
     const carrito = obtenerCarrito();
 
     const total = Object.values(carrito).reduce(
-        (suma, cantidad) => suma + Number(cantidad || 0), 0
+        (suma, cantidad) => suma + Number(cantidad || 0),
+        0
     );
 
     document.querySelectorAll("#contador-carrito").forEach(elemento => {
         elemento.textContent = total;
+    });
+}
+
+// ACTUALIZAR TARJETAS DE PRODUCTOS
+function actualizarTarjetasProducto() {
+    document.querySelectorAll("[onclick*='agregarAlCarrito']").forEach(boton => {
+        const coincidencia = boton.getAttribute("onclick")?.match(
+            /agregarAlCarrito\(['"]([^'"]+)['"]\)/
+        );
+
+        if (!coincidencia) return;
+
+        const id = coincidencia[1];
+        const producto = productosLC[id];
+
+        if (!producto) return;
+
+        const tarjeta = boton.closest(
+            ".producto, .producto-card, .producto-item, article"
+        );
+
+        if (!tarjeta) return;
+
+        const titulo = tarjeta.querySelector("h2, h3");
+
+        if (titulo) {
+            titulo.textContent = producto.nombre;
+        }
+
+        tarjeta.querySelectorAll("p").forEach(parrafo => {
+            const texto = parrafo.textContent.toLowerCase();
+
+            if (texto.includes("precio")) {
+                parrafo.textContent =
+                    "Precio: $" + producto.precio.toFixed(2) + " USD";
+            }
+
+            if (texto.includes("stock")) {
+                parrafo.textContent = "Stock: " + producto.stock;
+            }
+        });
+
+        boton.disabled = producto.stock <= 0;
+
+        if (producto.stock <= 0) {
+            boton.textContent = "Sin stock";
+        }
     });
 }
 
@@ -107,17 +178,23 @@ function mostrarCarrito() {
 
         contenido += `
             <article class="producto">
-                <h3>${producto.nombre}</h3>
+                <h3>${escaparHTML(producto.nombre)}</h3>
                 <p>Precio: $${producto.precio.toFixed(2)} USD</p>
                 <p>Subtotal: $${subtotal.toFixed(2)} USD</p>
+                <p>Stock disponible: ${producto.stock}</p>
 
                 <div class="controles-cantidad">
-                    <button type="button" onclick="cambiarCantidad('${id}', -1)">−</button>
+                    <button type="button"
+                        onclick="cambiarCantidad('${id}', -1)">−</button>
+
                     <span>${cantidad}</span>
-                    <button type="button" onclick="cambiarCantidad('${id}', 1)">+</button>
+
+                    <button type="button"
+                        onclick="cambiarCantidad('${id}', 1)">+</button>
                 </div>
 
-                <button type="button" onclick="eliminarProducto('${id}')">
+                <button type="button"
+                    onclick="eliminarProducto('${id}')">
                     Eliminar
                 </button>
             </article>
@@ -127,7 +204,8 @@ function mostrarCarrito() {
     lista.innerHTML = contenido ||
         "<p>Tu carrito está vacío. ¡Agrega algunos productos!</p>";
 
-    totalElemento.textContent = "Total: $" + total.toFixed(2) + " USD";
+    totalElemento.textContent =
+        "Total: $" + total.toFixed(2) + " USD";
 
     actualizarContador();
 }
@@ -152,6 +230,7 @@ function cambiarCantidad(id, cambio) {
 
     guardarCarrito(carrito);
     mostrarCarrito();
+    mostrarResumenCompra();
 }
 
 // ELIMINAR PRODUCTO
@@ -162,6 +241,7 @@ function eliminarProducto(id) {
 
     guardarCarrito(carrito);
     mostrarCarrito();
+    mostrarResumenCompra();
 }
 
 // VACIAR CARRITO
@@ -169,7 +249,9 @@ function vaciarCarrito() {
     if (!confirm("¿Quieres vaciar todo el carrito?")) return;
 
     localStorage.removeItem("lc-carrito");
+
     mostrarCarrito();
+    mostrarResumenCompra();
 }
 
 // MOSTRAR RESUMEN DE COMPRA
@@ -195,7 +277,7 @@ function mostrarResumenCompra() {
 
         contenido += `
             <article class="producto">
-                <h3>${producto.nombre}</h3>
+                <h3>${escaparHTML(producto.nombre)}</h3>
                 <p>Precio unitario: $${producto.precio.toFixed(2)} USD</p>
                 <p>Cantidad: ${cantidad}</p>
                 <p>Subtotal: $${subtotal.toFixed(2)} USD</p>
@@ -203,19 +285,14 @@ function mostrarResumenCompra() {
         `;
     }
 
-    if (contenido === "") {
-        contenedor.innerHTML =
-            "<p>Tu carrito está vacío. Agrega productos antes de continuar.</p>";
-    } else {
-        contenedor.innerHTML = contenido;
-    }
+    contenedor.innerHTML = contenido ||
+        "<p>Tu carrito está vacío. Agrega productos antes de continuar.</p>";
 
     totalElemento.textContent =
         "Total: $" + total.toFixed(2) + " USD";
 }
 
 // FINALIZAR COMPRA
-
 async function finalizarCompra() {
     const carrito = obtenerCarrito();
 
@@ -229,24 +306,31 @@ async function finalizarCompra() {
         return;
     }
 
-    const usuario = await new Promise((resolve, reject) => {
-        const cancelar = window.lcAuth.onAuthStateChanged(
-            usuario => {
-                cancelar();
-                resolve(usuario);
-            },
-            error => reject(error)
-        );
-    });
+    try {
+        const usuario = await new Promise((resolve, reject) => {
+            let cancelar;
 
-    if (!usuario) {
-        window.location.href = "login.html?redirect=pago.html";
-        return;
+            cancelar = window.lcAuth.onAuthStateChanged(
+                usuario => {
+                    cancelar();
+                    resolve(usuario);
+                },
+                error => reject(error)
+            );
+        });
+
+        if (!usuario) {
+            window.location.href = "login.html?redirect=pago.html";
+            return;
+        }
+
+        window.location.href = "pago.html";
+
+    } catch (error) {
+        console.error("Error al verificar la sesión:", error);
+        alert("No se pudo verificar tu sesión. Inténtalo nuevamente.");
     }
-
-    window.location.href = "pago.html";
 }
-
 
 // SELECCIONAR MÉTODO DE PAGO
 function seleccionarPago(metodo) {
@@ -274,7 +358,9 @@ function seleccionarPago(metodo) {
 
 // CONTINUAR PAGO - DEMOSTRACIÓN
 function continuarPago() {
-    alert("Esta función está en modo de prueba. No se realizará ningún cobro.");
+    alert(
+        "Esta función está en modo de prueba. No se realizará ningún cobro."
+    );
 }
 
 // ACTUALIZAR MONEDA
@@ -292,11 +378,86 @@ function actualizarMoneda() {
     }
 }
 
-// BOTÓN VOLVER ARRIBA
+/* =================================
+   LC MARKET - INVENTARIO FIRESTORE
+   ================================= */
+
+// ESCUCHAR CAMBIOS EN FIRESTORE EN TIEMPO REAL
+function cargarInventarioFirebase() {
+    if (!window.lcDB) {
+        console.error("Firebase no está conectado.");
+        return;
+    }
+
+    window.lcDB.collection("productos").onSnapshot(
+        resultado => {
+
+            resultado.forEach(documento => {
+                const datos = documento.data();
+                const id = documento.id;
+
+                // Ignorar productos desconocidos
+                if (!productosLC[id]) return;
+
+                const producto = productosLC[id];
+
+                if (datos.nombre !== undefined) {
+                    producto.nombre = String(datos.nombre);
+                }
+
+                if (
+                    datos.precio !== undefined &&
+                    Number.isFinite(Number(datos.precio))
+                ) {
+                    producto.precio = Number(datos.precio);
+                }
+
+                if (
+                    datos.stock !== undefined &&
+                    Number.isFinite(Number(datos.stock))
+                ) {
+                    producto.stock = Math.max(0, Number(datos.stock));
+                }
+
+                if (datos.categoria !== undefined) {
+                    producto.categoria = String(datos.categoria);
+                }
+
+                if (datos.nivelPesca !== undefined) {
+                    producto.nivelPesca = Number(datos.nivelPesca);
+                }
+
+                if (datos.nivelTotal !== undefined) {
+                    producto.nivelTotal = Number(datos.nivelTotal);
+                }
+            });
+
+            console.log("Inventario actualizado desde Firestore.");
+
+            actualizarTarjetasProducto();
+            actualizarContador();
+            mostrarCarrito();
+            mostrarResumenCompra();
+
+        },
+        error => {
+            console.error(
+                "Error al escuchar el inventario de Firestore:",
+                error
+            );
+        }
+    );
+}
+
+/* =================================
+   LC MARKET - INICIO
+   ================================= */
+
 document.addEventListener("DOMContentLoaded", () => {
 
     console.log("LC MARKET iniciado correctamente.");
 
+    // BOTÓN VOLVER ARRIBA
     const botonInicio = document.createElement("button");
 
     botonInicio.textContent = "↑";
@@ -332,10 +493,12 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     });
 
+    // CARGA INICIAL
     actualizarContador();
     mostrarCarrito();
     mostrarResumenCompra();
 
+    // BOTONES DEL CARRITO
     const botonVaciar = document.getElementById("vaciar-carrito");
     const botonFinalizar = document.getElementById("finalizar-compra");
 
@@ -346,38 +509,8 @@ document.addEventListener("DOMContentLoaded", () => {
     if (botonFinalizar) {
         botonFinalizar.addEventListener("click", finalizarCompra);
     }
-});
 
-/* =================================
-   LC MARKET - INVENTARIO FIRESTORE
-   ================================= */
-
-async function cargarInventarioFirebase() {
-    if (!window.lcDB) {
-        console.error("Firebase no está conectado.");
-        return;
-    }
-
-    try {
-        const resultado = await window.lcDB
-            .collection("productos")
-            .get();
-
-        resultado.forEach((documento) => {
-            const productoFirebase = documento.data();
-
-            if (productosLC[documento.id]) {
-                productosLC[documento.id].stock =
-                    productoFirebase.stock;
-            }
-        });
-
-        console.log("Inventario cargado desde Firebase.");
-    } catch (error) {
-        console.error("Error al cargar inventario:", error);
-    }
-}
-
-document.addEventListener("DOMContentLoaded", () => {
+    // CONECTAR CON FIRESTORE
     cargarInventarioFirebase();
+
 });
