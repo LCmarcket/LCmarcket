@@ -124,20 +124,20 @@ document.addEventListener("DOMContentLoaded", () => {
 
     lcAuth.onAuthStateChanged(usuario => {
 
-        if (!usuario) {
-            estado.textContent = "Debes iniciar sesión.";
-            panel.style.display = "none";
-            return;
-        }
-
-        // La sesión no equivale a autorización de administrador.
-        // El panel permanece bloqueado hasta configurar una
-        // autorización segura en Firebase.
-        estado.textContent =
-            "Sesión iniciada. Falta verificar permisos de administrador.";
-
+    if (!usuario) {
+        estado.textContent = "Debes iniciar sesión.";
         panel.style.display = "none";
-    });
+        return;
+    }
+
+    if (usuario.uid === "SnBuvmEZYEP4O2xazLbHNbUDbo93") {
+        estado.textContent = "Administrador autorizado.";
+        panel.style.display = "block";
+    } else {
+        estado.textContent = "No tienes permisos de administrador.";
+        panel.style.display = "none";
+    }
+});
 
     document.getElementById("cerrar-sesion")
         .addEventListener("click", async () => {
