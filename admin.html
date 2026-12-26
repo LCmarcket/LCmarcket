@@ -1,0 +1,185 @@
+```html
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Administración | LC MARKET</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        body {
+            background: #080610;
+            color: white;
+            font-family: Arial, sans-serif;
+        }
+
+        .admin-contenedor {
+            max-width: 850px;
+            margin: 50px auto;
+            padding: 20px;
+        }
+
+        .admin-tarjeta {
+            background: #171525;
+            border: 1px solid #8054e9;
+            border-radius: 15px;
+            padding: 25px;
+            margin: 20px 0;
+        }
+
+        .admin-tarjeta input,
+        .admin-tarjeta textarea {
+            box-sizing: border-box;
+            width: 100%;
+            padding: 13px;
+            margin: 8px 0 15px;
+            border-radius: 8px;
+            border: 1px solid #8054e9;
+            background: #0e0b18;
+            color: white;
+        }
+
+        .admin-tarjeta button {
+            background: #8054e9;
+            color: white;
+            border: 0;
+            padding: 13px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        #panel {
+            display: none;
+        }
+
+        .aviso {
+            color: #ffc857;
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="barra-navegacion">
+    <a href="index.html" class="logo">LC MARKET</a>
+    <a href="index.html">Volver a la tienda</a>
+</header>
+
+<main class="admin-contenedor">
+
+    <h1>Panel de administración</h1>
+    <p>Administración privada de LC MARKET.</p>
+
+    <section class="admin-tarjeta">
+        <h2>Acceso administrador</h2>
+        <p id="estado">Comprobando sesión...</p>
+        <button id="cerrar-sesion" type="button">
+            Cerrar sesión
+        </button>
+    </section>
+
+    <section id="panel" class="admin-tarjeta">
+        <h2>Registrar entrega</h2>
+
+        <p class="aviso">
+            No introduzcas contraseñas ni credenciales de acceso aquí.
+        </p>
+
+        <label for="numero-pedido">Número de pedido</label>
+        <input id="numero-pedido"
+               placeholder="Ejemplo: LC-000123">
+
+        <label for="producto">Producto</label>
+        <input id="producto"
+               placeholder="Nombre del producto">
+
+        <label for="usuario-juego">Usuario del juego</label>
+        <input id="usuario-juego"
+               placeholder="Usuario autorizado">
+
+        <label for="detalle-entrega">Detalles de entrega</label>
+        <textarea id="detalle-entrega"
+                  rows="4"
+                  placeholder="Instrucciones de entrega autorizada"></textarea>
+
+        <button id="copiar" type="button">
+            Copiar comprobante
+        </button>
+
+        <p id="resultado"></p>
+    </section>
+
+</main>
+
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="auth.js"></script>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+
+    const estado = document.getElementById("estado");
+    const panel = document.getElementById("panel");
+
+    lcAuth.onAuthStateChanged(usuario => {
+
+        if (!usuario) {
+            estado.textContent = "Debes iniciar sesión.";
+            panel.style.display = "none";
+            return;
+        }
+
+        // La sesión no equivale a autorización de administrador.
+        // El panel permanece bloqueado hasta configurar una
+        // autorización segura en Firebase.
+        estado.textContent =
+            "Sesión iniciada. Falta verificar permisos de administrador.";
+
+        panel.style.display = "none";
+    });
+
+    document.getElementById("cerrar-sesion")
+        .addEventListener("click", async () => {
+            await cerrarSesion();
+            window.location.href = "index.html";
+        });
+
+    document.getElementById("copiar")
+        .addEventListener("click", async () => {
+
+            const pedido =
+                document.getElementById("numero-pedido").value;
+
+            const producto =
+                document.getElementById("producto").value;
+
+            const usuario =
+                document.getElementById("usuario-juego").value;
+
+            const detalle =
+                document.getElementById("detalle-entrega").value;
+
+            const comprobante =
+                "LC MARKET\n" +
+                "Pedido: " + pedido + "\n" +
+                "Producto: " + producto + "\n" +
+                "Usuario: " + usuario + "\n" +
+                "Entrega: " + detalle;
+
+            try {
+                await navigator.clipboard.writeText(comprobante);
+                document.getElementById("resultado").textContent =
+                    "Comprobante copiado.";
+            } catch (error) {
+                document.getElementById("resultado").textContent =
+                    "No se pudo copiar el comprobante.";
+            }
+        });
+
+});
+</script>
+
+</body>
+</html>
+```
